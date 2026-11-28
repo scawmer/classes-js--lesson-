@@ -1,0 +1,115 @@
+<html>
+    <head>
+        <style>
+            body {
+        
+                font-family: Arial;
+        
+                background: #f0f4ff;
+        
+                padding: 30px;
+        
+                text-align: center;
+        
+            }
+        
+            h1 {
+                color: #ff5a43;
+            }
+        
+            p {
+                color: #555;
+            }
+        
+            #planets {
+        
+                display: flex;
+        
+                justify-content: center;
+        
+                gap: 20px;
+     margin-top: 25px;
+        
+            }
+        
+            .card {
+        
+                background: white;
+        
+                border: 3px solid #ff5a43;
+        
+                border-radius: 12px;
+        
+                padding: 20px;
+        width: 200px;
+        
+            }
+        
+            .planet-name {
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+        
+            }
+        
+            .planet-fact {
+                color: #666;
+                margin-top: 10px;
+                font-size: 14px;
+            }
+        
+            button {
+        background: #ff5a43;
+        color: white;
+        border: none;
+         padding: 12px 28px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>My Planet Cards</h1>
+
+        <p><b>Three planets and their facts:</b></p>
+
+        <button onclick="showPlanets()">SHOW PLANETS!</button>
+
+        <div id="planets">
+            <div id="c1"></div>
+            <div id="c2"></div>
+            <div id="c3"></div>
+            </div>
+
+            <script>
+                class planet{
+                    constructor(n, f){
+                        this.name= n;
+                        this.fact= f;
+                    }
+
+                    display(){
+                        return this.name + ": " + this.fact;
+                    }
+                }
+
+                function showPlanets(){
+                    let p1= new planet("Earth", "only planet with life.");
+                    let p2 = new planet("Neptune", "has rains of diamonds.");
+                    let p3 = new planet("Jupiter", "biggest planet in the solar system.");
+                    
+                    document.getElementById("c1").innerHTML = "<div class='card'><div class='planet-name'>" + p1.name + "</div>" + "<div class='planet-fact'>" + p1.display() + "</div> </div>" ;
+
+                    document.getElementById("c2").innerHTML = "<div class='card'><div class='planet-name'>" + p2.name + "</div>" + "<div class='planet-fact'>" + p2.display() + "</div> </div>";
+
+                    document.getElementById("c3").innerHTML = "<div class='card'><div class='planet-name'>" + p3.name + "</div>" + "<div class='planet-fact'>" + p3.display() + "</div> </div>";
+                }
+
+                
+            </script>
+    </body>
+</html>
